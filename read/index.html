@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>个人投研系统 · 受邀访问</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eff5fc;color:#183754;font:16px/1.7 system-ui}main{width:min(92%,420px);background:white;border-radius:20px;padding:30px;box-shadow:0 10px 50px #16356612}b{color:#1557a4}h2{margin:14px 0}p{color:#475970}a{display:block;text-decoration:none;text-align:center;padding:10px;border-radius:10px;background:#1653b6;color:white}small{display:block;margin-top:18px;color:#526787}</style>
+<main><b>Swing　/　个人投研系统</b><h2>受邀访问</h2><p id="msg">正在连接只读系统，请稍候…</p><a href="" id="retry">重新连接</a><small>推荐使用电脑浏览器访问，阅读体验更佳。</small></main>
+<script>
+const msg=document.querySelector('#msg'), retry=document.querySelector('#retry');
+retry.href=location.href.split('?')[0].split('#')[0]+'?t='+Date.now()+location.hash;
+const unpack=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+(async()=>{
+ let url;
+ try{
+  const key=await crypto.subtle.importKey('raw',unpack(location.hash.slice(1)),'AES-GCM',false,['decrypt']);
+  const data=unpack('0EO8o5T0cXmvtkqR8dCUgNNOMiJThiGyASCKlT4tJKWvZyPNsK38uun/avYqkJccgGV1xt/qd7/H8RB9gT47nEl5SwVfiP3U+bxkJEk9Yfl/bkc=');
+  url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)));
+  if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/$/.test(url))throw Error();
+ }catch{msg.textContent='请点击邀请文件中的完整链接，或联系分享者获取访问入口。';return}
+ try{
+  const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),9000);
+  await fetch(url,{mode:'no-cors',credentials:'omit',cache:'no-store',signal:ctrl.signal});
+  location.replace(url);
+ }catch{msg.textContent='暂时无法连接。系统仅限受邀访问，请联系赵孝智确认开放时间后重试。'}
+})();
+</script></html>
