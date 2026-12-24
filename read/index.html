@@ -9,9 +9,9 @@ const unpack=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c
  let url;
  try{
   const key=await crypto.subtle.importKey('raw',unpack(location.hash.slice(1)),'AES-GCM',false,['decrypt']);
-  const data=unpack('0EO8o5T0cXmvtkqR8dCUgNNOMiJThiGyASCKlT4tJKWvZyPNsK38uun/avYqkJccgGV1xt/qd7/H8RB9gT47nEl5SwVfiP3U+bxkJEk9Yfl/bkc=');
+  const data=unpack('/YgTmjfIg36dAB20P2wt+BkmHhJT4dYRnOmgixXy3SaxO05aOX96e+bGH82vQQED2pnKr5n4zcZnrWZBN4IYVM83WbEr59uKOG4hI/oCgEZX6YAv+eXTyAmyh7jpvPm0');
   url=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12)));
-  if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/$/.test(url))throw Error();
+  if(!/^https:\/\/[a-z0-9-]+(?:\.z[0-9]+)?\.trycloudflare\.com\/$/.test(url))throw Error();
  }catch{msg.textContent='请点击邀请文件中的完整链接，或联系分享者获取访问入口。';return}
  try{
   const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),9000);
